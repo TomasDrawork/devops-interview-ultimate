@@ -1,0 +1,6 @@
+services:
+  web:
+    image: ${IMAGE:-ghcr.io/tomasdrawork/prueba-3-nginx}:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "8080:80"
