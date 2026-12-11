@@ -10,10 +10,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # Carpeta de trabajo dentro del contenedor
 WORKDIR /app
 
-# - gcc y libpq-dev: para compilar psycopg2 (driver de PostgreSQL)
+# - gcc, libc6-dev y libpq-dev: para compilar psycopg2 (driver de PostgreSQL)
 # - netcat-openbsd: entrypoint.sh usa `nc` para esperar a la base de datos
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends gcc libpq-dev netcat-openbsd \
+    && apt-get install -y --no-install-recommends gcc libc6-dev libpq-dev netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
 
 # ---- Paso 2: dependencias de Python ----
