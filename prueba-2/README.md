@@ -73,8 +73,8 @@ En GCP el esquema con VM es equivalente: Compute Engine con Docker, Cloud SQL pa
 
 ## 4. Uso de IA y criterio técnico
 
-- **Herramientas:** Antigravity (Claude) como asistente en el editor, con acceso al repositorio y a la terminal. No usé MCPs.
-- **Prompts (síntesis):** pedí revisar el estado de la prueba contra el enunciado; crear los Dockerfiles, el compose y un entrypoint de producción para la app Django + React; y redactar este README con instrucciones locales, de nube y justificación.
-- **Qué delegué:** el borrador de los Dockerfiles, del compose y del entrypoint, y la redacción de este documento.
-- **Qué revisé y decidí yo:** el criterio de arquitectura (Compose vs supervisor, un único puerto publicado, usuario no root, entrypoint que no borra datos), la versión de Python compatible con Django 4.0.1, el agregado de `libc6-dev` para compilar `psycopg2`, la gestión de secretos fuera del repositorio y la verificación de que el stack levanta.
+- **Herramientas:** Antigravity (Claude) como asistente en el editor, con acceso al repositorio y a la terminal. No se utilizaron MCPs.
+- **Prompts (síntesis):** solicité generar los Dockerfiles multi-stage, el `docker-compose.yml` con red interna y un `entrypoint.prod.sh` idempotente sin borrar datos, acotando luego la documentación al alcance del perfil y a los archivos puntuales del servicio.
+- **Qué delegué:** la estructura inicial de los Dockerfiles, `docker-compose.yml`, `entrypoint.prod.sh` y el borrador de este `README.md`.
+- **Qué revisé y decidí yo:** el criterio de arquitectura (Compose frente a supervisor, puerto único expuesto, usuario no root, entrypoint seguro), la compatibilidad de Python con Django 4.0.1, la inclusión de `libc6-dev` para compilar `psycopg2`, la exclusión de `.env` y credenciales reales del repositorio, la resolución de conflictos de puertos en local y la verificación end-to-end del registro y login a través de Nginx (`/api/`).
 - **Conceptos aplicados:** contenedores de un solo proceso, builds multi-stage, caché de capas, mínimo privilegio, reverse proxy, idempotencia en el arranque y configuración por entorno (12-factor).
