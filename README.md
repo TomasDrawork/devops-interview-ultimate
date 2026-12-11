@@ -2,7 +2,7 @@
 
 Entrega completa en un único repositorio. Enunciado: [Devops - Prueba Técnica.pdf](<Devops - Prueba Técnica.pdf>).
 
-Alcance: nivel Mid-Level. Se resuelven las consignas base de las tres pruebas y la estimación de costos de la prueba 1; no se implementó Kubernetes ni el multi-ambiente de la prueba 3.
+Alcance: se resuelven las consignas base de las tres pruebas y la estimación de costos de la prueba 1; no se implementó Kubernetes ni los desafíos adicionales requeridos para perfiles Semi Senior (incluido el multi-ambiente de la prueba 3).
 
 ## Índice
 
@@ -14,7 +14,7 @@ Alcance: nivel Mid-Level. Se resuelven las consignas base de las tres pruebas y 
 
 ## Resumen por prueba
 
-**Prueba 1 — Diagrama de red.** Arquitectura de tres capas en AWS (us-east-1) sobre una VPC con 2 AZ. Frontend React en S3 + CloudFront (con WAF, Route 53 y ACM); API y `worker` en ECS Fargate detrás de un ALB; Aurora PostgreSQL (writer + reader) como base relacional y DynamoDB como no relacional; ElastiCache Redis opcional. Los 2 microservicios externos se consumen por NAT Gateway y se desacoplan con SQS + DLQ. Incluye diagrama (`.png` y `.xml` editable), la justificación de cada requisito y la estimación de costos (≈ 966 USD/mes) con trade-offs para -30 % de presupuesto y tráfico duplicado (PDF y JSON de la calculadora de AWS).
+**Prueba 1 — Diagrama de red.** Arquitectura de tres capas en AWS (**us-east-2**, Ohio) sobre una VPC con 2 AZ. Frontend React en S3 + CloudFront (con WAF, Route 53 y ACM); API y `worker` en ECS Fargate detrás de un ALB; Aurora PostgreSQL (writer + reader) como base relacional y DynamoDB como no relacional; ElastiCache Redis opcional. Los 2 microservicios externos se consumen por NAT Gateway y se desacoplan con SQS + DLQ para flujos asíncronos. Incluye diagrama (`.png` y `.xml` editable), justificación de cada requisito y estimación de costos (≈ 966 USD/mes) con trade-offs para -30 % de presupuesto y tráfico duplicado (PDF y JSON de la calculadora de AWS).
 
 **Prueba 2 — Django + React.** Tres servicios con un único `docker-compose.yml`: PostgreSQL, backend Django con gunicorn y frontend React compilado en multi-stage y servido por Nginx, que actúa como reverse proxy de `/api/` en el mismo origen (sin CORS). Backend con usuario no root y `entrypoint.prod.sh` idempotente; un solo puerto expuesto. Instrucciones de despliegue en AWS/GCP en su README.
 

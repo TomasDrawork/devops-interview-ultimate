@@ -6,7 +6,7 @@ Editable en [`arquitectura-aws.xml`](arquitectura-aws.xml) (importar en https://
 
 ## Descripción de la arquitectura
 
-Se propone una arquitectura web de tres capas en **AWS (us-east-1)**, desplegada en una VPC con
+Se propone una arquitectura web de tres capas en **AWS (us-east-2, Ohio)**, desplegada en una VPC con
 **2 Zonas de Disponibilidad** y subredes públicas, privadas y aisladas. Es genérica y reutilizable
 para distintos tipos de cliente.
 
@@ -37,14 +37,18 @@ subredes públicas y dan salida a internet a las tareas privadas.
   queda atada a las tareas de una sola zona. En el diagrama se dibuja la ruta de lectura de la AZ-B
   hacia el reader, pero el acceso es simétrico.
 - *No relacional:* **DynamoDB** on-demand con PITR, accedido por VPC endpoint.
-- *Caché (opcional):* **ElastiCache Redis** con cifrado en tránsito y en reposo (KMS).
+- *Caché (opcional):* **ElastiCache Redis** con cifrado en tránsito (TLS) y en reposo (KMS). En la
+  estimación actual se incluye con réplica para mantener coherencia con el diagrama, aunque es un
+  componente que puede prescindirse o simplificarse según la carga real.
 - Las credenciales viven en **Secrets Manager** con rotación; la tarea las lee en runtime, nunca
   como variable de entorno en texto plano.
 
 **Microservicios externos.** El backend consume 2 servicios de terceros por internet a través de
-**NAT Gateway** (uno por AZ). Las llamadas se desacoplan con **SQS + DLQ**: la API encola y un
-`worker` las ejecuta con reintentos y circuit breaker, de modo que la caída de un tercero no
-degrada la API.
+**NAT Gateway** (uno por AZ). Para operaciones **asíncronas** o tolerantes a reintentos, el flujo se
+desacopla con **SQS + DLQ**: la API encola y un `worker` ejecuta con reintentos y circuit breaker,
+de modo que la caída o lentitud de un tercero no degrada la API. Si algún flujo requiere respuesta
+**síncrona** en tiempo real al usuario, se invocaría directamente con timeout corto, reintentos
+acotados y fallback/circuit breaker en lugar de encolar.
 
 **Observabilidad y seguridad.** CloudWatch (logs, métricas, alarmas), CloudTrail con validación de
 integridad hacia un bucket S3 con **Object Lock** (modo compliance), GuardDuty para detección de
@@ -54,29 +58,17 @@ amenazas, KMS con rotación de claves y ECR para las imágenes.
 
 | Requisito | Solución |
 |---|---|
-| Cargas variables | CloudFront + S3 para estáticos; ECS Service Auto Scaling (CPU y requests por target); DynamoDB on-demand; SQS como buffer; Aurora con réplica de lectura. |
+| Cargas variables | CloudFront + S3 para estáticos; ECS Service Auto Scaling (CPU y requests por target); DynamoDB on-demand; SQS como buffer para flujos asíncronos; Aurora con réplica de lectura. |
 | Alta disponibilidad | 2 AZ; ALB multi-AZ; tareas distribuidas; Aurora writer/reader con failover; NAT por AZ; Redis con réplica. |
 | Frontend en JavaScript | SPA React en S3 + CloudFront. |
 | BD relacional y no relacional | Aurora PostgreSQL y DynamoDB. |
-| Consume 2 microservicios externos | Salida por NAT; desacople con SQS/DLQ, reintentos y circuit breaker. |
+| Consume 2 microservicios externos | Salida por NAT; desacople asíncrono con SQS/DLQ, reintentos y circuit breaker (y manejo síncrono acotado si aplica). |
 | Soluciones distribuidas | CloudFront (borde), multi-AZ, SQS, DynamoDB (distribuida), Aurora storage distribuido. |
-
-## Endurecimiento aplicado (feedback de revisión previa)
-
-| Observación | Corrección |
-|---|---|
-| WAF sin reglas | Managed rules (Common, SQLi, Known Bad Inputs) + rate limiting |
-| Sin Object Lock | Object Lock en modo compliance en el bucket de auditoría |
-| Redis sin cifrado | TLS + cifrado en reposo con KMS |
-| Contraseña en texto plano | Secrets Manager con rotación, inyectado en runtime |
-| Rol compartido entre servicios | Un task role por servicio, mínimo privilegio |
-| HTTP entre CloudFront y ALB | HTTPS con ACM + origin `https-only` + header secreto |
-| (Cognito sin MFA) | Fuera del alcance; si se incorpora autenticación, MFA TOTP obligatorio |
 
 ## Desafío adicional — Estimación de costo
 
 Estimación hecha en la [Calculadora de precios de AWS](https://calculator.aws/) (región
-us-east-1, precios On-Demand). Archivos: [`estimacion-costos.pdf`](estimacion-costos.pdf) y
+**us-east-2 / Este de EE. UU. (Ohio)**, precios On-Demand). Archivos: [`estimacion-costos.pdf`](estimacion-costos.pdf) y
 [`estimacion-costos.json`](estimacion-costos.json).
 
 **Total: 965,67 USD/mes (≈ 11.588 USD/año).** Sin costo inicial.
@@ -111,7 +103,8 @@ us-east-1, precios On-Demand). Archivos: [`estimacion-costos.pdf`](estimacion-co
 > sin costo. El diseño usa NAT por AZ.
 
 ### Justificación de los parámetros
-- **Región us-east-1:** menor precio de la mayoría de los servicios y requisito de CloudFront/WAF.
+- **Región us-east-2 (Ohio):** tarifa base competitiva en AWS, alineada con la estimación cargada y
+  adecuada para cargas generales con alta disponibilidad Multi-AZ.
 - **Aurora `db.r6g.large` x2:** instancia mínima razonable para producción con failover Multi-AZ.
   Es el 49 % del costo total y la principal palanca de optimización.
 - **Fargate:** 2 tareas mínimas por servicio (una por AZ). Se asume el piso del autoscaling
@@ -119,7 +112,9 @@ us-east-1, precios On-Demand). Archivos: [`estimacion-costos.pdf`](estimacion-co
 - **Tráfico:** 1 TB/mes y 10 M de requests como carga mediana. Al ALB solo llega la API, porque
   CloudFront sirve los estáticos desde S3.
 - **NAT x2:** uno por AZ para no perder la salida a internet si cae una zona.
-- **Endpoints:** solo los de servicios críticos, para reducir tráfico por NAT y mantenerlo privado.
+- **Endpoints y controles adicionales:** PrivateLink, GuardDuty, Redis y S3 Object Lock reflejan un
+  perfil de seguridad y resiliencia más estricto; si se busca mayor austeridad inicial, son los
+  primeros puntos a evaluar frente al ahorro de costo.
 
 ### Trade-offs
 
@@ -161,8 +156,8 @@ endpoints, Aurora) no se duplica, por eso el aumento total es menor al doble.
 1. Lectura del enunciado y propuesta de opciones de arquitectura (ECS Fargate, serverless, EKS).
 2. Generación de la especificación del diagrama y de un `.drawio` base; luego ajustes a mano en
    diagrams.net (flechas, ubicación de IGW y ALB, SQS, CloudTrail).
-3. Aplicación del feedback de una revisión previa (WAF, MFA, Object Lock, cifrado de Redis,
-   secretos, roles por servicio, HTTPS hacia el ALB).
+3. Refinamiento de seguridad y resiliencia (WAF, Object Lock, cifrado de Redis, secretos, roles por
+   servicio, HTTPS hacia el ALB).
 4. Lista de recursos y parámetros para la calculadora, y revisión de los exports PDF/JSON.
 5. Redacción del texto de arquitectura y de costos.
 
