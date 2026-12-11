@@ -1,0 +1,24 @@
+server {
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # La API se sirve bajo el mismo origen: el navegador llama a /api/... y nginx
+    # lo reenvia al backend. BACKEND_HOST y BACKEND_PORT se reemplazan al arrancar
+    # el contenedor (envsubst sobre /etc/nginx/templates/*.template).
+    location /api/ {
+        proxy_pass http://${BACKEND_HOST}:${BACKEND_PORT};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # React Router maneja las rutas en el navegador: si el archivo no existe
+    # (ej. /auth/signin) se devuelve index.html en lugar de un 404.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

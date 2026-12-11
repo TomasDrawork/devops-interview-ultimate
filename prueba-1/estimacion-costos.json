@@ -1,0 +1,377 @@
+{
+	"Nombre": "My Estimate",
+	"Costo total": {
+		"mensual": "965.67",
+		"inicial": "0.00",
+		"12 meses": "11588.04"
+	},
+	"Metadatos": {
+		"Divisa": "USD",
+		"Configuración regional": "es_ES",
+		"Creado el": "9/12/2026",
+		"Descargo de responsabilidad legal": "La Calculadora de precios de AWS proporciona únicamente una estimación de sus tarifas de AWS y no incluye los impuestos que puedan aplicarse. El valor real de sus tarifas depende de una serie de factores, entre los que se incluye su uso real de AWS.",
+		"Compartir URL": "https://calculator.aws/#/estimate?id=a541597809496bbad851f6efef3e4fabe3e9916f"
+	},
+	"Grupos": {
+		"Servicios": [
+			{
+				"Nombre del servicio": "Amazon Route 53",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "2.50",
+					"inicial": "0.00",
+					"12 meses": "30.00"
+				},
+				"Propiedades": {
+					"Zonas alojadas": "1"
+				}
+			},
+			{
+				"Nombre del servicio": "Amazon CloudFront",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "97.04",
+					"inicial": "0.00",
+					"12 meses": "1164.48"
+				},
+				"Propiedades": {
+					"Transferencia de datos saliente a Internet": "1 TB por mes",
+					"Número de solicitudes (HTTPS)": "10 millones por mes"
+				}
+			},
+			{
+				"Nombre del servicio": "AWS Web Application Firewall (WAF)",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "15.00",
+					"inicial": "0.00",
+					"12 meses": "180.00"
+				},
+				"Propiedades": {
+					"Número de reglas agregadas por ACL web": "1 por mes",
+					"Número de grupos de reglas por ACL web": "0 por mes",
+					"Número de reglas dentro de cada grupo de reglas": "0 por mes",
+					"Número de grupos de reglas administrados por ACL web": "3 por mes",
+					"Número de listas de control de acceso web (ACL web) utilizadas": "1 por mes"
+				}
+			},
+			{
+				"Nombre del servicio": "AWS Certificate Manager",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "0.00",
+					"inicial": "0.00",
+					"12 meses": "0.00"
+				},
+				"Propiedades": {}
+			},
+			{
+				"Nombre del servicio": "S3 Standard",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "0.52",
+					"inicial": "0.00",
+					"12 meses": "6.24"
+				},
+				"Propiedades": {
+					"Almacenamiento de S3 Estándar": "5 GB por mes",
+					"Solicitudes PUT, COPY, POST y LIST a S3 Standard": "1000",
+					"Solicitudes GET, SELECT y todas las demás desde S3 Estándar": "1000000"
+				}
+			},
+			{
+				"Nombre del servicio": "Data Transfer",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "0.00",
+					"inicial": "0.00",
+					"12 meses": "0.00"
+				},
+				"Propiedades": {}
+			},
+			{
+				"Nombre del servicio": "S3 Standard",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "4.80",
+					"inicial": "0.00",
+					"12 meses": "57.60"
+				},
+				"Propiedades": {
+					"Almacenamiento de S3 Estándar": "100 GB por mes",
+					"Solicitudes PUT, COPY, POST y LIST a S3 Standard": "500000",
+					"Solicitudes GET, SELECT y todas las demás desde S3 Estándar": "10000"
+				}
+			},
+			{
+				"Nombre del servicio": "Data Transfer",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "0.00",
+					"inicial": "0.00",
+					"12 meses": "0.00"
+				},
+				"Propiedades": {}
+			},
+			{
+				"Nombre del servicio": "Network Address Translation (NAT) Gateway",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "74.70",
+					"inicial": "0.00",
+					"12 meses": "896.40"
+				},
+				"Propiedades": {
+					"Cantidad de gateways NAT regionales": "1",
+					"Cantidad de zonas de disponibilidad en las que las gateways NAT regionales están activas": "1",
+					"Cantidad de gateways NAT": "2"
+				}
+			},
+			{
+				"Nombre del servicio": "Public IPv4 Address",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "14.60",
+					"inicial": "0.00",
+					"12 meses": "175.20"
+				},
+				"Propiedades": {
+					"Cantidad de direcciones IPv4 públicas en uso": "4"
+				}
+			},
+			{
+				"Nombre del servicio": "AWS PrivateLink",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "58.90",
+					"inicial": "0.00",
+					"12 meses": "706.80"
+				},
+				"Propiedades": {
+					"Número de puntos de enlace de interfaz de VPC por región de AWS": "4"
+				}
+			},
+			{
+				"Nombre del servicio": "Application Load Balancer",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "20.52",
+					"inicial": "0.00",
+					"12 meses": "246.24"
+				},
+				"Propiedades": {
+					"Número de balanceadores de carga de aplicaciones": "1"
+				}
+			},
+			{
+				"Nombre del servicio": "AWS Fargate",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "72.08",
+					"inicial": "0.00",
+					"12 meses": "864.96"
+				},
+				"Propiedades": {
+					"Sistema operativo": "Linux",
+					"Arquitectura de la CPU": "x86",
+					"Duración promedio": "1 días",
+					"Número de tareas o pods": "2 por día",
+					"Cantidad de almacenamiento efímero asignado a Amazon ECS": "20 GB",
+					"Cantidad de memoria asignada": "2 GB"
+				}
+			},
+			{
+				"Nombre del servicio": "AWS Fargate",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "36.04",
+					"inicial": "0.00",
+					"12 meses": "432.48"
+				},
+				"Propiedades": {
+					"Sistema operativo": "Linux",
+					"Arquitectura de la CPU": "x86",
+					"Duración promedio": "1 días",
+					"Número de tareas o pods": "2 por día",
+					"Cantidad de almacenamiento efímero asignado a Amazon ECS": "20 GB",
+					"Cantidad de memoria asignada": "1 GB"
+				}
+			},
+			{
+				"Nombre del servicio": "Amazon Aurora PostgreSQL-Compatible DB",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "470.43",
+					"inicial": "0.00",
+					"12 meses": "5645.16"
+				},
+				"Propiedades": {
+					"Opción de configuración del clúster de Aurora PostgreSQL": "Aurora estándar",
+					"Cantidad": "2",
+					"Tipo de instancia": "db.r6g.large",
+					"Utilización": "100 %Utilized/Month",
+					"Modelo de precios": "OnDemand",
+					"Cantidad de almacenamiento": "100 GB"
+				}
+			},
+			{
+				"Nombre del servicio": "Amazon ElastiCache",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "46.72",
+					"inicial": "0.00",
+					"12 meses": "560.64"
+				},
+				"Propiedades": {
+					"Motor": "Redis OSS",
+					"Nodos": "2",
+					"Tipo de instancia": "cache.t4g.small",
+					"Utilización (solo bajo demanda)": "100 %Utilized/Month",
+					"Motor de caché": "Redis",
+					"Tipo de nodo de caché": "Standard",
+					"Modelo de precios": "OnDemand"
+				}
+			},
+			{
+				"Nombre del servicio": "DynamoDB on-demand capacity",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "13.13",
+					"inicial": "0.00",
+					"12 meses": "157.56"
+				},
+				"Propiedades": {
+					"Clase de tabla": "Estándar",
+					"Tamaño promedio del elemento (todos los atributos)": "1 KB",
+					"Tamaño del almacenamiento de datos": "20 GB"
+				}
+			},
+			{
+				"Nombre del servicio": "Amazon Simple Queue Service (SQS)",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "4.00",
+					"inicial": "0.00",
+					"12 meses": "48.00"
+				},
+				"Propiedades": {
+					"Solicitudes de cola estándar": "10 millones por mes"
+				}
+			},
+			{
+				"Nombre del servicio": "AWS Secrets Manager",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "1.20",
+					"inicial": "0.00",
+					"12 meses": "14.40"
+				},
+				"Propiedades": {
+					"Número de secretos": "3",
+					"Duración media de cada secreto": "30 días",
+					"Número de llamadas a la API": "1 por mes"
+				}
+			},
+			{
+				"Nombre del servicio": "AWS Key Management Service",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "6.00",
+					"inicial": "0.00",
+					"12 meses": "72.00"
+				},
+				"Propiedades": {
+					"Número de claves maestras del cliente (CMK) administradas por el cliente": "3",
+					"Número de solicitudes simétricas": "1000000"
+				}
+			},
+			{
+				"Nombre del servicio": "Amazon Elastic Container Registry",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "0.50",
+					"inicial": "0.00",
+					"12 meses": "6.00"
+				},
+				"Propiedades": {
+					"Cantidad de datos almacenados": "5 GB por mes"
+				}
+			},
+			{
+				"Nombre del servicio": "Amazon CloudWatch",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "11.59",
+					"inicial": "0.00",
+					"12 meses": "139.08"
+				},
+				"Propiedades": {
+					"Número de eventos de OTEL móvil y spans, o spans por visita": "70",
+					"Frecuencia de muestreo móvil": "1",
+					"Cantidad de métricas (incluye las métricas personalizadas y detalladas)": "5",
+					"Registros estándares: datos incorporados": "20 GB",
+					"Cantidad de paneles": "3"
+				}
+			},
+			{
+				"Nombre del servicio": "AWS CloudTrail",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "0.00",
+					"inicial": "0.00",
+					"12 meses": "0.00"
+				},
+				"Propiedades": {
+					"Unidades de eventos de administración": "millones",
+					"Registros de eventos de administración": "1",
+					"Registros de seguimiento de administración de lectura": "1",
+					"Unidades de eventos de datos": "millones",
+					"Registros de seguimiento de S3": "1",
+					"Registros de seguimiento de Lambda": "1",
+					"Unidades de eventos de actividad de red": "millones",
+					"Rutas de eventos de actividad en la red": "1",
+					"Unidades de eventos de Insights": "millones",
+					"Número de rutas o almacenes de datos de eventos en los que están activados los eventos de Insights": "1"
+				}
+			},
+			{
+				"Nombre del servicio": "Amazon GuardDuty",
+				"Región": "Este de EE. UU. (Ohio)",
+				"Estado": "",
+				"Costo del servicio": {
+					"mensual": "15.40",
+					"inicial": "0.00",
+					"12 meses": "184.80"
+				},
+				"Propiedades": {
+					"Análisis de eventos de administración de AWS CloudTrail": "100000 por mes",
+					"Análisis de registros de flujo de VPC de EC2": "10 GB por mes",
+					"Análisis de registros de consultas de DNS de EC2": "5 GB por mes"
+				}
+			}
+		]
+	}
+}
